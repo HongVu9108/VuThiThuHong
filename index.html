@@ -1,0 +1,3848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vũ Thị Thu Hồng - Communications & Events Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --wine-red: #8B4049;
+            --deep-wine: #6B2C36;
+            --rose-gold: #B8838E;
+            --blush: #E8D5D9;
+            --cream: #FAF5F6;
+            --white: #FFFFFF;
+            --dark: #2C2C2C;
+            --gray: #5A5A5A;
+            --light-gray: #ABABAB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            cursor: none;
+            background: var(--white);
+        }
+
+        body.vi {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom Cursor */
+        #custom-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+
+        #custom-cursor i {
+            font-size: 30px;
+            color: var(--wine-red);
+            filter: drop-shadow(0 2px 4px rgba(139, 64, 73, 0.3));
+        }
+
+        /* Falling Petals - Background Only */
+        .petal {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(ellipse at center, var(--wine-red) 0%, var(--rose-gold) 100%);
+            border-radius: 50% 0 50% 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 6px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(139, 64, 73, 0.15);
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1.5px solid var(--wine-red);
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+            color: var(--wine-red);
+        }
+
+        .lang-btn.active {
+            background: var(--wine-red);
+            color: white;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 10px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(139, 64, 73, 0.15);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            width: 40px;
+        }
+
+        .nav-item:hover {
+            width: 160px;
+            background: linear-gradient(135deg, var(--wine-red) 0%, var(--deep-wine) 100%);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--wine-red) 0%, var(--deep-wine) 100%);
+        }
+
+        .nav-item i {
+            font-size: 16px;
+            color: var(--wine-red);
+            min-width: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-item:hover i,
+        .nav-item.active i {
+            color: white;
+        }
+
+        .nav-text {
+            margin-left: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            color: white;
+            font-weight: 500;
+            font-size: 13px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-item:hover .nav-text {
+            opacity: 1;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            margin: 15px 0;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .progress-dot.active {
+            background: var(--wine-red);
+            box-shadow: 0 0 15px rgba(139, 64, 73, 0.6);
+            transform: scale(1.3);
+        }
+
+        .progress-line {
+            position: absolute;
+            width: 1.5px;
+            height: 15px;
+            background: linear-gradient(to bottom, var(--light-gray), transparent);
+            left: 3px;
+            top: 8px;
+        }
+
+        /* Top Progress Bar */
+        .top-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--wine-red), var(--deep-wine), var(--rose-gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            z-index: 1001;
+            box-shadow: 0 1px 5px rgba(139, 64, 73, 0.3);
+        }
+
+        .steering-wheel {
+            position: fixed;
+            top: -5px;
+            left: 0;
+            width: 25px;
+            height: 25px;
+            z-index: 1002;
+            transition: left 0.1s ease;
+        }
+
+        .steering-wheel i {
+            font-size: 25px;
+            color: var(--wine-red);
+            filter: drop-shadow(0 2px 4px rgba(139, 64, 73, 0.3));
+        }
+
+        /* Floating Buttons */
+        .float-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .zalo-btn {
+            background: linear-gradient(135deg, #0068FF 0%, #0180FF 100%);
+            bottom: 80px;
+            box-shadow: 0 4px 15px rgba(0, 104, 255, 0.3);
+        }
+
+        .scroll-top-btn {
+            background: linear-gradient(135deg, var(--wine-red) 0%, var(--deep-wine) 100%);
+            box-shadow: 0 4px 15px rgba(139, 64, 73, 0.3);
+        }
+
+        .float-btn i {
+            font-size: 22px;
+            color: white;
+        }
+
+        .float-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Hover Text */
+        .hover-text {
+            position: fixed;
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--wine-red);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transition: opacity 0.3s;
+            font-style: italic;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 60px 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero Section */
+        #hero {
+    background: linear-gradient(180deg, #D4E8F0 0%, #B8D9E8 50%, #9BC9E0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hiệu ứng tia sáng */
+#hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.3) 60deg,
+        rgba(184, 131, 142, 0.2) 120deg,
+        transparent 180deg,
+        rgba(255, 255, 255, 0.3) 240deg,
+        rgba(184, 131, 142, 0.2) 300deg,
+        transparent 360deg
+    );
+    animation: rotateSunbeam 20s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#hero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.4) 0%,
+        rgba(255, 255, 255, 0.2) 30%,
+        transparent 70%
+    );
+    animation: pulseSunbeam 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes rotateSunbeam {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseSunbeam {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="%239BC9E0" opacity="0.5"/></svg>') repeat-x;
+            animation: wave 10s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            animation: wave 15s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            z-index: 2;
+        }
+
+        .hero-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 15px 40px rgba(139, 64, 73, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--wine-red);
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--deep-wine);
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .cta-btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--wine-red) 0%, var(--deep-wine) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 64, 73, 0.3);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 64, 73, 0.4);
+        }
+
+        .cta-secondary {
+            background: white;
+            color: var(--wine-red);
+            border: 2px solid var(--wine-red);
+        }
+
+        .cta-secondary:hover {
+            background: var(--wine-red);
+            color: white;
+        }
+
+        /* About Section */
+        /* About Section - ENTP Design */
+#about {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 100%);
+    position: relative;
+}
+
+#about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(139, 64, 73, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(184, 131, 142, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    z-index: 10;
+}
+
+.about-image {
+    flex: 1;
+    position: relative;
+}
+
+/* ENTP Container */
+.entp-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* ENTP Badge */
+.entp-badge {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    z-index: 100;
+    animation: floatENTP 3s ease-in-out infinite;
+}
+
+@keyframes floatENTP {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.entp-circle {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--wine-red) 0%, var(--deep-wine) 100%);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(139, 64, 73, 0.4);
+    border: 4px solid white;
+    position: relative;
+}
+
+.entp-circle::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(45deg, var(--rose-gold), var(--wine-red), var(--deep-wine));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rotateBorder 3s linear infinite;
+}
+
+@keyframes rotateBorder {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.entp-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.entp-traits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.entp-traits span {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Door Frame */
+.door-frame {
+    width: 100%;
+    max-width: 350px;
+    height: 500px;
+    position: relative;
+    perspective: 1500px;
+    cursor: pointer;
+    margin: 0 auto;
+}
+
+.door-left,
+.door-right {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: white;
+    border: 4px solid var(--wine-red);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 10px 40px rgba(139, 64, 73, 0.2);
+}
+
+.door-left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.door-right {
+    right: 0;
+    transform-origin: right center;
+}
+
+.door-left img,
+.door-right img {
+    width: 200%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.door-left img {
+    object-position: left center;
+}
+
+.door-right img {
+    margin-left: -100%;
+    object-position: right center;
+}
+
+.door-handle {
+    position: absolute;
+    width: 12px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--rose-gold) 0%, var(--wine-red) 100%);
+    border-radius: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.door-left .door-handle {
+    right: 20px;
+}
+
+.door-right .door-handle {
+    left: 20px;
+}
+
+.door-inside {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.4s;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.door-inside img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Door Open State */
+.door-frame.open .door-left {
+    transform: rotateY(-120deg);
+}
+
+.door-frame.open .door-right {
+    transform: rotateY(120deg);
+}
+
+.door-frame.open .door-inside {
+    opacity: 1;
+}
+
+/* Hover effect */
+.door-frame:hover .door-left {
+    transform: rotateY(-5deg);
+}
+
+.door-frame:hover .door-right {
+    transform: rotateY(5deg);
+}
+
+.door-frame.open:hover .door-left {
+    transform: rotateY(-130deg);
+}
+
+.door-frame.open:hover .door-right {
+    transform: rotateY(130deg);
+}
+
+.about-text {
+    flex: 1;
+}
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--wine-red);
+            margin-bottom: 20px;
+        }
+
+        .about-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid var(--wine-red);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+            margin-top: 15px;
+        }
+
+        .highlight-box strong {
+            color: var(--wine-red);
+            font-size: 16px;
+        }
+
+        .highlight-box p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        /* Experience Section - Timeline */
+        #experience {
+            background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+        }
+
+        .exp-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--wine-red), var(--rose-gold));
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(139, 64, 73, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--wine-red);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--blush);
+            z-index: 10;
+        }
+
+        .timeline-content h3 {
+            font-size: 20px;
+            color: var(--wine-red);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content .company {
+            font-weight: 600;
+            color: var(--deep-wine);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content .period {
+            color: var(--light-gray);
+            font-size: 13px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-content li {
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--gray);
+    display: block; /* Thêm dòng này */
+    width: 100%; /* Thêm dòng này */
+}
+
+.timeline-content li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    top: 0; /* Thêm dòng này để căn chỉnh mũi tên */
+    color: var(--wine-red);
+    font-weight: bold;
+}
+
+        .education-section {
+            margin-top: 50px;
+            background: var(--blush);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .edu-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--wine-red), var(--rose-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.edu-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 35px rgba(139, 64, 73, 0.2);
+}
+
+.edu-card:hover::before {
+    transform: scaleX(1);
+}
+
+.edu-card h4 {
+    color: var(--wine-red);
+    margin-bottom: 12px;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.edu-card:hover h4 {
+    color: var(--deep-wine);
+}
+
+.edu-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0;
+    transition: transform 0.3s ease;
+}
+
+.edu-card:hover p {
+    transform: translateX(5px);
+}
+
+        /* Projects Section */
+        #projects {
+            background: linear-gradient(135deg, var(--blush) 0%, var(--rose-gold) 30%, var(--blush) 100%);
+        }
+
+        .projects-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(139, 64, 73, 0.12);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(139, 64, 73, 0.2);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            font-size: 18px;
+            color: var(--wine-red);
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .popup.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-content {
+            background: white;
+            max-width: 800px;
+            width: 90%;
+            border-radius: 15px;
+            padding: 35px;
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 35px;
+            height: 35px;
+            background: var(--wine-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .popup-images {
+            display: flex;
+            gap: 12px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .popup-images img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Achievements */
+        #achievements {
+            background: linear-gradient(135deg, #fff 0%, var(--blush) 100%);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(139, 64, 73, 0.12);
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .achievement-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .achievement-image-container img.active {
+            display: block;
+        }
+
+        .achievement-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .achievement-card.has-multiple .achievement-nav {
+            display: flex;
+        }
+
+        .achievement-nav:hover {
+            background: var(--wine-red);
+            color: white;
+        }
+
+        .achievement-nav.prev {
+            left: 10px;
+        }
+
+        .achievement-nav.next {
+            right: 10px;
+        }
+
+        .achievement-info {
+            padding: 18px;
+        }
+
+        .achievement-info h3 {
+            color: var(--wine-red);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .achievement-info p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* Portfolio */
+        #portfolio {
+            background: linear-gradient(135deg, var(--cream) 0%, #fff 100%);
+        }
+
+        .portfolio-filters {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1.5px solid var(--wine-red);
+            background: white;
+            color: var(--wine-red);
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: var(--wine-red);
+            color: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.03);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* Skills */
+        #skills {
+            background: linear-gradient(135deg, var(--blush) 0%, var(--rose-gold) 30%, var(--blush) 100%);
+        }
+
+        .skills-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reasons-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 25px rgba(139, 64, 73, 0.08);
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .reason-card {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .reason-card i {
+            font-size: 38px;
+            color: var(--wine-red);
+            margin-bottom: 12px;
+        }
+
+        .reason-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .reason-card p {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .skill-header i {
+            font-size: 28px;
+            color: var(--wine-red);
+        }
+
+        .skill-header h4 {
+            font-size: 16px;
+        }
+
+        .skill-card p {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .skill-bar {
+            background: var(--cream);
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--wine-red) 0%, var(--deep-wine) 100%);
+            border-radius: 8px;
+            transition: width 1s ease;
+        }
+
+        /* Favorite Colors Section */
+        #favorite-colors {
+            background: linear-gradient(135deg, #fff 0%, var(--blush) 50%, var(--cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #favorite-colors::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(184, 131, 142, 0.1) 0%, transparent 70%);
+            animation: colorPulse 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes colorPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 0.6; }
+        }
+
+        .colors-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .color-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(139, 64, 73, 0.12);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+        .color-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(139, 64, 73, 0.25);
+        }
+
+        .color-preview {
+            height: 8px;
+            background: var(--color);
+            position: relative;
+            overflow: hidden;
+        }
+/* Color Card Gallery */
+.color-gallery-container {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.color-gallery-container img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    cursor: pointer;
+}
+
+.color-gallery-container img.active {
+    opacity: 1;
+}
+
+.color-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 10;
+    color: var(--wine-red);
+    font-size: 14px;
+}
+
+.color-card:hover .color-nav {
+    display: flex;
+}
+
+.color-nav:hover {
+    background: var(--wine-red);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.color-nav.prev {
+    left: 10px;
+}
+
+.color-nav.next {
+    right: 10px;
+}
+
+.color-image-counter {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 10;
+}
+        .color-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .color-info {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+        .color-info h4 {
+            color: var(--wine-red);
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .color-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+
+        /* Responsive cho Favorite Colors */
+        @media (max-width: 768px) {
+    .colors-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .color-card {
+        height: 290px;
+    }
+    
+    .color-gallery-container {
+        height: 200px;
+    }
+    
+    .color-preview {
+        height: 8px;
+    }
+}
+
+        /* Contact */
+        #contact {
+            background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .contact-card i {
+            font-size: 32px;
+            color: var(--wine-red);
+            margin-bottom: 12px;
+        }
+
+        .contact-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .contact-card a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .contact-card a:hover {
+            color: var(--wine-red);
+        }
+
+        .contact-card p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--deep-wine) 0%, var(--wine-red) 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .footer-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .social-icons a {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+        .social-icons a:hover {
+            background: white;
+            color: var(--wine-red);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-bar {
+                left: 10px;
+                padding: 12px 8px;
+            }
+
+            .progress-indicator {
+                right: 10px;
+            }
+
+            .lang-toggle {
+                top: 15px;
+                right: 15px;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-name {
+                font-size: 36px;
+            }
+
+            .hero-title {
+                font-size: 22px;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 50px 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 40px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+        /* Reason Icon Styles */
+.reason-icon {
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.reason-icon svg {
+    width: 80px;
+    height: 80px;
+    display: block;
+}
+
+/* Icon Animations */
+@keyframes icon-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes icon-rotate-reverse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes icon-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes icon-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes icon-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.icon-animate-rotate {
+    animation: icon-rotate 8s linear infinite;
+    transform-origin: center;
+}
+
+.icon-animate-rotate-reverse {
+    animation: icon-rotate-reverse 6s linear infinite;
+    transform-origin: center;
+}
+
+.icon-animate-pulse {
+    animation: icon-pulse 2s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.icon-animate-bounce {
+    animation: icon-bounce 2s ease-in-out infinite;
+}
+
+.icon-animate-float {
+    animation: icon-float 3s ease-in-out infinite;
+}
+
+/* Hover effect for reason cards */
+.reason-card:hover .reason-icon svg {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Update reasons grid to show 3 columns for 6 items */
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+@media (min-width: 900px) {
+    .reasons-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .reasons-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .reason-icon svg {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* ===== EXPERIENCE TIMELINE AS CARDS ===== */
+.leadership-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 1400px; /* Tăng width cho card rộng hơn */
+    margin: 0 auto;
+}
+.card {
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(139, 64, 73, 0.12);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 340px; /* Giảm chiều cao, tăng chiều ngang */
+    display: flex;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 50px rgba(139, 64, 73, 0.25);
+}
+
+.card-layout-left {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+.card-layout-right {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+.card-layout-left .card-content {
+    order: 1;
+}
+
+.card-layout-left .card-images-gallery {
+    order: 2;
+}
+
+.card-layout-right .card-images-gallery {
+    order: 1;
+}
+
+.card-layout-right .card-content {
+    order: 2;
+}
+
+.card-content {
+    flex: 1.8; /* Nội dung chiếm nhiều hơn */
+    padding: 30px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+}
+
+.card-images-gallery {
+    flex: 1; /* Ảnh chiếm ít hơn */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 100%);
+    padding: 15px;
+}
+
+.gallery-stack-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 400px; /* Giới hạn width */
+    aspect-ratio: 4 / 3; /* TỶ LỆ 4:3 */
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    border: 2px solid rgba(139, 64, 73, 0.2);
+    box-shadow: 0 10px 30px rgba(139, 64, 73, 0.1);
+}
+
+.gallery-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-img.active {
+    opacity: 1;
+}
+
+.gallery-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    z-index: 10;
+}
+
+.gallery-controls button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.gallery-controls button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+.gallery-counter {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-width: 35px;
+    text-align: center;
+}
+
+/* Award badge styling */
+.card-date {
+    margin-bottom: 12px;
+}
+
+.award-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--wine-red), var(--deep-wine));
+    color: white;
+    padding: 6px 18px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(139, 64, 73, 0.3);
+}
+
+.card-content h3 {
+    color: var(--wine-red);
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.company {
+    font-weight: 600;
+    color: var(--deep-wine);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.period {
+    color: var(--light-gray);
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.card-content ul {
+    margin-top: 10px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.card-content ul li {
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 8px;
+    line-height: 1.6;
+    color: var(--gray);
+    display: block;
+    font-size: 13px;
+}
+
+/* CHỈ GIỮ TAM GIÁC - BỎ CHẤM TRÒN */
+.card-content ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--wine-red);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .leadership-grid {
+        max-width: 900px;
+    }
+    
+    .card {
+        height: auto;
+        min-height: 340px;
+    }
+    
+    .gallery-stack-container {
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        height: auto;
+        flex-direction: column !important;
+    }
+    
+    .card-layout-left,
+    .card-layout-right {
+        flex-direction: column !important;
+    }
+    
+    .card-content {
+        flex: 1;
+        padding: 25px;
+    }
+    
+    .card-images-gallery {
+        flex: 1;
+        min-height: 250px;
+        padding: 20px;
+    }
+    
+    .gallery-stack-container {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    .leadership-grid {
+        gap: 2rem;
+    }
+    
+    .card-content h3 {
+        font-size: 18px;
+    }
+}
+/* ===== DOOR EFFECT AUTO-SLIDE ===== */
+.door-inside {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.4s;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.door-frame.open .door-inside {
+    opacity: 1;
+}
+
+.door-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.door-slide.active {
+    opacity: 1;
+}
+
+.slide-indicator {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* ===== 4 Ô ENTP ===== */
+.entp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.entp-trait-box {
+    background: linear-gradient(135deg, rgba(173, 35, 63, 0.05), rgba(218, 171, 181, 0.1));
+    border: 2px solid rgba(173, 35, 63, 0.2);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.entp-trait-box:hover {
+    background: linear-gradient(135deg, var(--wine-red, #8B4049), var(--deep-wine, #6B2C36));
+    border-color: var(--rose-gold, #B8838E);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(173, 35, 63, 0.3);
+}
+
+.entp-letter {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--wine-red, #8B4049);
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.entp-trait-box:hover .entp-letter {
+    color: white;
+}
+
+.entp-trait-box p {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray, #5A5A5A);
+    margin: 0;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.entp-trait-box:hover p {
+    color: white;
+}
+
+.entp-trait-box p span {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .card-layout-left,
+    .card-layout-right {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .card-layout-left .card-content,
+    .card-layout-left .card-images-gallery,
+    .card-layout-right .card-content,
+    .card-layout-right .card-images-gallery {
+        order: auto !important;
+    }
+    
+    .gallery-stack-container {
+        height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .entp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div id="custom-cursor">
+        <i class="fas fa-dharmachakra"></i>
+    </div>
+
+    <!-- Hover Text -->
+    <div class="hover-text" id="hoverText">
+        <span class="en-text">Work with me</span>
+        <span class="vi-text" style="display: none;">Hợp tác với tôi</span>
+    </div>
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="vi">VN</button>
+    </div>
+
+    <!-- Top Progress Bar -->
+    <div class="top-progress" id="topProgress"></div>
+    <div class="steering-wheel" id="steeringWheel">
+        <i class="fas fa-dharmachakra"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-item active" data-section="hero">
+            <i class="fas fa-home"></i>
+            <span class="nav-text">
+                <span class="en-text">Home</span>
+                <span class="vi-text" style="display: none;">Trang chủ</span>
+            </span>
+        </div>
+        <div class="nav-item" data-section="about">
+            <i class="fas fa-user"></i>
+            <span class="nav-text">
+                <span class="en-text">About</span>
+                <span class="vi-text" style="display: none;">Giới thiệu</span>
+            </span>
+        </div>
+        <div class="nav-item" data-section="experience">
+            <i class="fas fa-briefcase"></i>
+            <span class="nav-text">
+                <span class="en-text">Experience</span>
+                <span class="vi-text" style="display: none;">Kinh nghiệm</span>
+            </span>
+        </div>
+        <div class="nav-item" data-section="projects">
+            <i class="fas fa-project-diagram"></i>
+            <span class="nav-text">
+                <span class="en-text">Projects</span>
+                <span class="vi-text" style="display: none;">Dự án</span>
+            </span>
+        </div>
+        <div class="nav-item" data-section="achievements">
+            <i class="fas fa-trophy"></i>
+            <span class="nav-text">
+                <span class="en-text">Achievements</span>
+                <span class="vi-text" style="display: none;">Giải thưởng</span>
+            </span>
+        </div>
+        <div class="nav-item" data-section="portfolio">
+            <i class="fas fa-dharmachakra"></i>
+            <span class="nav-text">Portfolio</span>
+        </div>
+        <div class="nav-item" data-section="favorite-colors">
+            <i class="fas fa-palette"></i>
+            <span class="nav-text">
+                <span class="en-text">Colors</span>
+                <span class="vi-text" style="display: none;">Màu sắc</span>
+            </span>
+        </div>
+        <div class="nav-item" data-section="contact">
+            <i class="fas fa-envelope"></i>
+            <span class="nav-text">
+                <span class="en-text">Contact</span>
+                <span class="vi-text" style="display: none;">Liên hệ</span>
+            </span>
+        </div>
+    </nav>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator">
+        <div class="progress-dot active" data-section="hero">
+            <div class="progress-line"></div>
+        </div>
+        <div class="progress-dot" data-section="about">
+            <div class="progress-line"></div>
+        </div>
+        <div class="progress-dot" data-section="experience">
+            <div class="progress-line"></div>
+        </div>
+        <div class="progress-dot" data-section="projects">
+            <div class="progress-line"></div>
+        </div>
+        <div class="progress-dot" data-section="achievements">
+            <div class="progress-line"></div>
+        </div>
+        <div class="progress-dot" data-section="portfolio">
+            <div class="progress-line"></div>
+        </div>
+        <div class="progress-dot" data-section="favorite-colors">
+            <div class="progress-line"></div>
+        </div>
+        <div class="progress-dot" data-section="contact"></div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <a href="https://zalo.me/0343813899" target="_blank" class="float-btn zalo-btn">
+        <i class="fas fa-comment-dots"></i>
+    </a>
+    <div class="float-btn scroll-top-btn" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="wave-container">
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-image">
+                <img src="Profile.png" alt="Vũ Thị Thu Hồng">
+            </div>
+            <div class="hero-text">
+                <h1 class="hero-name">Vũ Thị Thu Hồng</h1>
+                <h2 class="hero-title">
+                    <span class="en-text">Communications & Events Enthusiast</span>
+                    <span class="vi-text" style="display: none;">Đam mê Truyền thông & Sự kiện</span>
+                </h2>
+                <p class="hero-subtitle">
+                    <span class="en-text">"Passionate about volunteering, design & event communications"</span>
+                    <span class="vi-text" style="display: none;">"Đam mê tình nguyện, thiết kế và truyền thông sự kiện"</span>
+                </p>
+                <div class="cta-buttons">
+                    <a href="#about" class="cta-btn cta-primary">
+                        <span class="en-text">Explore My Journey</span>
+                        <span class="vi-text" style="display: none;">Khám phá hành trình</span>
+                    </a>
+                    <a href="https://zalo.me/0343813899" target="_blank" class="cta-btn cta-secondary">
+                        <span class="en-text">Contact Me</span>
+                        <span class="vi-text" style="display: none;">Liên hệ</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-image">
+    <!-- COPY PHẦN NÀY - DOOR EFFECT MỚI -->
+<div class="entp-container">
+    <!-- ENTP Badge -->
+    <div class="entp-badge">
+        <div class="entp-circle">
+            <span class="entp-text">ENTP</span>
+            <div class="entp-traits">
+                <span>Don't forget</span>
+                <span>to Open</span>
+                <span>the door</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Door Effect với Auto-Slide -->
+    <div class="door-frame" id="doorFrame">
+        <div class="door-left">
+            <img src="about/0.jpg" alt="Door Closed">
+            <div class="door-handle"></div>
+        </div>
+        <div class="door-right">
+            <img src="about/13.jpg" alt="Door Closed">
+            <div class="door-handle"></div>
+        </div>
+        <div class="door-inside">
+            <!-- 13 ảnh tự động chuyển -->
+            <img src="about/6.jpg" alt="Thu Hong 1" class="door-slide active">
+            <img src="about/2.jpg" alt="Thu Hong 2" class="door-slide">
+            <img src="about/3.jpg" alt="Thu Hong 3" class="door-slide">
+            <img src="about/4.jpg" alt="Thu Hong 4" class="door-slide">
+            <img src="about/5.jpg" alt="Thu Hong 5" class="door-slide">
+            <img src="about/14.jpg" alt="Thu Hong 6" class="door-slide">
+            <img src="about/7.jpg" alt="Thu Hong 7" class="door-slide">
+            <img src="about/8.jpg" alt="Thu Hong 8" class="door-slide">
+            <img src="about/9.jpg" alt="Thu Hong 9" class="door-slide">
+            <img src="about/10.jpg" alt="Thu Hong 10" class="door-slide">
+            <img src="about/11.jpg" alt="Thu Hong 11" class="door-slide">
+            <img src="about/12.jpg" alt="Thu Hong 12" class="door-slide">
+            <img src="about/14.jpg" alt="Thu Hong 13" class="door-slide">
+            
+            <!-- Slide indicator -->
+            <div class="slide-indicator">
+                <span class="slide-current">1</span> / <span class="slide-total">13</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- KẾT THÚC DOOR EFFECT -->
+</div>
+            <div class="about-text">
+                <h2 class="section-title">
+                    <span class="en-text">About Me</span>
+                    <span class="vi-text" style="display: none;">Về Tôi</span>
+                </h2>
+                <p class="about-description">
+                    <span class="en-text">
+                        Hello! I'm Thu Hong, passionate about volunteering and event communications. With an ENTP personality, I thrive in dynamic and diverse environments.
+                    </span>
+                    <span class="vi-text" style="display: none;">
+                        Xin chào! Tôi là Thu Hồng, một người đam mê hoạt động tình nguyện và truyền thông sự kiện. Với tính cách ENTP năng động, tôi luôn hứng thú với những môi trường đa dạng và thử thách mới.
+                    </span>
+                </p>
+                <!-- COPY PHẦN NÀY - THÊM VÀO TRƯỚC highlight-box đầu tiên -->
+<div class="entp-grid">
+    <div class="entp-trait-box">
+        <div class="entp-letter">E</div>
+        <p>Extraverted<br><span>Outgoing & Energetic</span></p>
+    </div>
+    <div class="entp-trait-box">
+        <div class="entp-letter">N</div>
+        <p>Intuitive<br><span>Innovative & Visionary</span></p>
+    </div>
+    <div class="entp-trait-box">
+        <div class="entp-letter">T</div>
+        <p>Thinking<br><span>Logical & Analytical</span></p>
+    </div>
+    <div class="entp-trait-box">
+        <div class="entp-letter">P</div>
+        <p>Perceiving<br><span>Flexible & Adaptable</span></p>
+    </div>
+</div>
+<!-- KẾT THÚC 4 Ô ENTP -->
+                <div class="highlight-box">
+                    <p><strong>
+                        <span class="en-text">Career Goals:</span>
+                        <span class="vi-text" style="display: none;">Định hướng nghề nghiệp:</span>
+                    </strong></p>
+                    <p class="en-text">Eager to learn, develop practical skills in a professional environment, accumulate experience to contribute effectively and grow long-term.</p>
+                    <p class="vi-text" style="display: none;">Mong muốn được học hỏi, phát triển kỹ năng thực tế trong môi trường chuyên nghiệp, tích lũy kinh nghiệm để đóng góp hiệu quả và phát triển dài hạn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="exp-container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">
+                <span class="en-text">Experience & Education</span>
+                <span class="vi-text" style="display: none;">Kinh Nghiệm & Giáo Dục</span>
+            </h2>
+            
+            <!-- COPY PHẦN NÀY - BẮT ĐẦU TỪ ĐÂY -->
+<div class="leadership-grid">
+    <!-- Card 1 -->
+    <div class="card card-layout-left slide-in-left">
+        <div class="card-images-gallery">
+            <div class="gallery-stack-container" data-section="exp1">
+                <img src="ex/1.png" alt="Experience 1" class="gallery-img active" data-index="0">
+                <img src="ex/2.png" alt="Experience 2" class="gallery-img" data-index="1">
+                <img src="ex/bk.jpg" alt="Experience 3" class="gallery-img" data-index="2">
+                <div class="gallery-controls">
+                    <button class="gallery-prev">◄</button>
+                    <span class="gallery-counter"><span class="current">1</span>/<span class="total">3</span></span>
+                    <button class="gallery-next">►</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="card-date">
+                <span class="award-badge">
+                    <span class="en-text">May 2025 - Present</span>
+                    <span class="vi-text" style="display: none;">Tháng 5/2025 - Hiện tại</span>
+                </span>
+            </div>
+            <h3>
+                <span class="en-text">MARKETING SPECIALIST</span>
+                <span class="vi-text" style="display: none;">CHUYÊN VIÊN MARKETING</span>
+            </h3>
+            <p class="company">BKSTAR</p>
+            <ul>
+                <li>
+                    <span class="en-text">Study Abroad Profile Building: Student Professional Websites & Portfolios</span>
+                    <span class="vi-text" style="display: none;">Xây dựng Hồ sơ Du học: Website & Portfolio Chuyên nghiệp cho Sinh viên</span>
+                </li>
+                <li>
+                    <span class="en-text">Managed full-spectrum social media operations to enhance brand visibility</span>
+                    <span class="vi-text" style="display: none;">Quản lý toàn diện hoạt động truyền thông mạng xã hội để tăng nhận diện thương hiệu</span>
+                </li>
+                <li>
+                    <span class="en-text">Executed offline recruitment campaigns at high schools</span>
+                    <span class="vi-text" style="display: none;">Thực hiện các chiến dịch tuyển sinh trực tiếp tại các trường THPT</span>
+                </li>
+                <li>
+                    <span class="en-text">Built 13+ student websites/portfolios</span>
+                    <span class="vi-text" style="display: none;">Xây dựng 13+ website/portfolio cho sinh viên</span>
+                </li>
+                <li>
+                    <span class="en-text">Increased leads and engagement, improved brand visibility online</span>
+                    <span class="vi-text" style="display: none;">Tăng khách hàng tiềm năng và tương tác, cải thiện nhận diện thương hiệu trực tuyến</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card card-layout-right slide-in-right">
+        <div class="card-content">
+            <div class="card-date">
+                <span class="award-badge">
+                    <span class="en-text">December 2022 - May 2025</span>
+                    <span class="vi-text" style="display: none;">Tháng 12/2022 - Tháng 5/2025</span>
+                </span>
+            </div>
+            <h3>
+                <span class="en-text">INTERN TO COORDINATOR (EXTRACURRICULAR ACTIVITIES)</span>
+                <span class="vi-text" style="display: none;">TỪ THỰC TẬP ĐÃ TRỞ THÀNH ĐIỀU PHỐI VIÊN (HOẠT ĐỘNG NGOẠI KHÓA)</span>
+            </h3>
+            <p class="company">Amerycan Study</p>
+            <ul>
+                <li>
+                    <span class="en-text">Assisted in planning and organizing extracurricular activities</span>
+                    <span class="vi-text" style="display: none;">Hỗ trợ lên kế hoạch và tổ chức các hoạt động ngoại khóa</span>
+                </li>
+                <li>
+                    <span class="en-text">Developed content and designed communication materials</span>
+                    <span class="vi-text" style="display: none;">Phát triển nội dung và thiết kế tài liệu truyền thông</span>
+                </li>
+                <li>
+                    <span class="en-text">Created websites and professional portfolios for students</span>
+                    <span class="vi-text" style="display: none;">Tạo website và portfolio chuyên nghiệp cho sinh viên</span>
+                </li>
+                <li>
+                    <span class="en-text">Guided students in participating in extracurricular programs</span>
+                    <span class="vi-text" style="display: none;">Hướng dẫn sinh viên tham gia các chương trình ngoại khóa</span>
+                </li>
+                <li>
+                    <span class="en-text">Supported students in developing start-up initiatives</span>
+                    <span class="vi-text" style="display: none;">Hỗ trợ sinh viên phát triển các sáng kiến khởi nghiệp</span>
+                </li>
+            </ul>
+        </div>
+        <div class="card-images-gallery">
+            <div class="gallery-stack-container" data-section="exp4">
+                <img src="ex/as10.jpg" alt="Coordinator" class="gallery-img active" data-index="0">
+                <img src="ex/as1.jpg" alt="Coordinator 2" class="gallery-img" data-index="1">
+                <img src="ex/as7.jpg" alt="Coordinator 2" class="gallery-img" data-index="2">
+                <img src="ex/as2.jpg" alt="Coordinator 2" class="gallery-img" data-index="3">
+                <img src="ex/as5.jpg" alt="Coordinator 2" class="gallery-img" data-index="4">
+                <div class="gallery-controls">
+                    <button class="gallery-prev">◄</button>
+                    <span class="gallery-counter"><span class="current">1</span>/<span class="total">5</span></span>
+                    <button class="gallery-next">►</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card card-layout-left slide-in-left">
+        <div class="card-content">
+            <div class="card-date">
+                <span class="award-badge">
+                    <span class="en-text">December 2022 - March 2024</span>
+                    <span class="vi-text" style="display: none;">Tháng 12/2022 - Tháng 3/2024</span>
+                </span>
+            </div>
+            <h3>
+                <span class="en-text">EXECUTIVE COMMITTEE (HEAD OF COMMUNICATIONS)</span>
+                <span class="vi-text" style="display: none;">BAN CHỦ NHIỆM (TRƯỞNG BAN TRUYỀN THÔNG)</span>
+            </h3>
+            <p class="company">
+                <span class="en-text">HUFLIT Volunteer Club</span>
+                <span class="vi-text" style="display: none;">Câu lạc bộ Tình nguyện HUFLIT</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="en-text">Head of Graphic Design & Fanpage Administrator</span>
+                    <span class="vi-text" style="display: none;">Trưởng nhóm Thiết kế & Quản trị Fanpage</span>
+                </li>
+                <li>
+                    <span class="en-text">Developed key visuals and media calendars for all program activities</span>
+                    <span class="vi-text" style="display: none;">Phát triển hình ảnh chính và lịch truyền thông cho toàn bộ hoạt động chương trình</span>
+                </li>
+                <li>
+                    <span class="en-text">Proposed sponsorship plans and estimated budgets</span>
+                    <span class="vi-text" style="display: none;">Đề xuất kế hoạch tài trợ và dự toán ngân sách</span>
+                </li>
+                <li>
+                    <span class="en-text">Organized over 30 charity projects</span>
+                    <span class="vi-text" style="display: none;">Tổ chức hơn 30 dự án từ thiện</span>
+                </li>
+                <li>
+                    <span class="en-text">Increased Facebook following from 17K to 25K and likes to 32K</span>
+                    <span class="vi-text" style="display: none;">Tăng lượng theo dõi Facebook từ 17K lên 25K và lượt thích lên 32K</span>
+                </li>
+            </ul>
+        </div>
+        <div class="card-images-gallery">
+            <div class="gallery-stack-container" data-section="exp2">
+                <img src="clb1.jpg" alt="VP Media" class="gallery-img active" data-index="0">
+                <img src="m1.jpg" alt="VP Media 2" class="gallery-img" data-index="1">
+                <img src="ex/6.jpg" alt="VP Media" class="gallery-img active" data-index="2">
+                <img src="tuyển.jpg" alt="VP Media 2" class="gallery-img" data-index="3">
+                <img src="m.jpg" alt="VP Media" class="gallery-img active" data-index="4">
+                <img src="media/3.jpg" alt="VP Media 2" class="gallery-img" data-index="5">
+                <img src="media/1.jpg" alt="VP Media" class="gallery-img active" data-index="6">
+                <img src="tshdtn.jpg" alt="VP Media 2" class="gallery-img" data-index="7">
+                <div class="gallery-controls">
+                    <button class="gallery-prev">◄</button>
+                    <span class="gallery-counter"><span class="current">1</span>/<span class="total">8</span></span>
+                    <button class="gallery-next">►</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card card-layout-right slide-in-right">
+        <div class="card-images-gallery">
+            <div class="gallery-stack-container" data-section="exp3">
+                <img src="media.jpg" alt="Collaborator" class="gallery-img active" data-index="0">
+                <img src="media/2.jpg" alt="Collaborator 2" class="gallery-img" data-index="1">
+                <img src="đảng5.jpg" alt="Collaborator 3" class="gallery-img" data-index="2">
+                <div class="gallery-controls">
+                    <button class="gallery-prev">◄</button>
+                    <span class="gallery-counter"><span class="current">1</span>/<span class="total">3</span></span>
+                    <button class="gallery-next">►</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="card-date">
+                <span class="award-badge">
+                    <span class="en-text">December 2022 - December 2024</span>
+                    <span class="vi-text" style="display: none;">Tháng 12/2022 - Tháng 12/2024</span>
+                </span>
+            </div>
+            <h3>
+                <span class="en-text">COLLABORATOR (COMMUNICATIONS & EVENTS)</span>
+                <span class="vi-text" style="display: none;">CỘng TÁC VIÊN (TRUYỀN THÔNG & SỰ KIỆN)</span>
+            </h3>
+            <p class="company">
+                <span class="en-text">HUFLIT University</span>
+                <span class="vi-text" style="display: none;">Đại học HUFLIT</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="en-text">Developed decoration concepts for holidays and official events</span>
+                    <span class="vi-text" style="display: none;">Phát triển ý tưởng trang trí cho các ngày lễ và sự kiện chính thức</span>
+                </li>
+                <li>
+                    <span class="en-text">Designed visual materials and print publications</span>
+                    <span class="vi-text" style="display: none;">Thiết kế tài liệu hình ảnh và ấn phẩm in</span>
+                </li>
+                <li>
+                    <span class="en-text">Provided support for enrollment processes</span>
+                    <span class="vi-text" style="display: none;">Hỗ trợ quy trình tuyển sinh</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card card-layout-left slide-in-left">
+        <div class="card-images-gallery">
+            <div class="gallery-stack-container" data-section="exp5">
+                <img src="thanh2.jpg" alt="Executive Member" class="gallery-img active" data-index="0">
+                <img src="thanh niên1.jpg" alt="Executive Member" class="gallery-img active" data-index="1">
+                <div class="gallery-controls">
+                    <button class="gallery-prev">◄</button>
+                    <span class="gallery-counter"><span class="current">1</span>/<span class="total">2</span></span>
+                    <button class="gallery-next">►</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="card-date">
+                <span class="award-badge">
+                    <span class="en-text">April 2022 - April 2023</span>
+                    <span class="vi-text" style="display: none;">Tháng 4/2022 - Tháng 4/2023</span>
+                </span>
+            </div>
+            <h3>
+                <span class="en-text">EXECUTIVE COMMITTEE MEMBER</span>
+                <span class="vi-text" style="display: none;">THÀNH VIÊN BAN CHẤP HÀNH</span>
+            </h3>
+            <p class="company">
+                <span class="en-text">HUFLIT Business Faculty Association</span>
+                <span class="vi-text" style="display: none;">Hội Sinh viên Khoa Kinh tế HUFLIT</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="en-text">Developed and managed content for the fanpage</span>
+                    <span class="vi-text" style="display: none;">Phát triển và quản lý nội dung cho fanpage</span>
+                </li>
+                <li>
+                    <span class="en-text">Created event agendas and organized various programs</span>
+                    <span class="vi-text" style="display: none;">Tạo kế hoạch sự kiện và tổ chức các chương trình đa dạng</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card card-layout-right slide-in-right">
+        <div class="card-content">
+            <div class="card-date">
+                <span class="award-badge">
+                    <span class="en-text">August 2020 - August 2021</span>
+                    <span class="vi-text" style="display: none;">Tháng 8/2020 - Tháng 8/2021</span>
+                </span>
+            </div>
+            <h3>
+                <span class="en-text">PART-TIME ENGLISH TUTOR</span>
+                <span class="vi-text" style="display: none;">GIA SƯ TIẾNG ANH BÁN THỜI GIAN</span>
+            </h3>
+            <p class="company">
+                <span class="en-text">Canadian International School Vietnam (CIS)</span>
+                <span class="vi-text" style="display: none;">Trường Quốc tế Canada Việt Nam (CIS)</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="en-text">Developed study programs and lesson plans</span>
+                    <span class="vi-text" style="display: none;">Phát triển chương trình học và giáo án</span>
+                </li>
+                <li>
+                    <span class="en-text">Taught English skills to children</span>
+                    <span class="vi-text" style="display: none;">Dạy kỹ năng tiếng Anh cho trẻ em</span>
+                </li>
+            </ul>
+        </div>
+        <div class="card-images-gallery">
+            <div class="gallery-stack-container" data-section="exp6">
+                <img src="thanh niên2.jpg" alt="Tutor" class="gallery-img active" data-index="0">
+                <div class="gallery-controls" style="display:none;">
+                    <button class="gallery-prev">◄</button>
+                    <span class="gallery-counter"><span class="current">1</span>/<span class="total">2</span></span>
+                    <button class="gallery-next">►</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- KẾT THÚC PHẦN COPY -->
+</div>
+
+            <div class="education-section">
+                <h3 class="section-title" style="font-size: 36px; text-align: center;">
+                    <span class="en-text">Education & Research</span>
+                    <span class="vi-text" style="display: none;">Giáo dục & Nghiên cứu</span>
+                </h3>
+                <div class="education-grid">
+                    <div class="edu-card">
+                        <h4>
+                            <span class="en-text">Education</span>
+                            <span class="vi-text" style="display: none;">Học vấn</span>
+                        </h4>
+                        <p><strong>
+                            <span class="en-text">HCMC University of Foreign Languages - IT</span>
+                            <span class="vi-text" style="display: none;">Đại học Ngoại ngữ - Tin học TP.HCM</span>
+                        </strong></p>
+                        <p>
+                            <span class="en-text">Business Administration - Marketing</span>
+                            <span class="vi-text" style="display: none;">Quản trị Kinh doanh - Marketing</span>
+                        </p>
+                        <p>GPA: 3.18/4.00</p>
+                        <p>
+                            <span class="en-text">Training point: 96/100</span>
+                            <span class="vi-text" style="display: none;">Điểm rèn luyện: 96/100</span>
+                        </p>
+                    </div>
+                    <div class="edu-card">
+                        <h4>
+                            <span class="en-text">Certifications</span>
+                            <span class="vi-text" style="display: none;">Chứng chỉ</span>
+                        </h4>
+                        <p><strong>TOEIC:</strong> 785/990 (2023)</p>
+                        <p><strong>MOS Excel:</strong> 1000/1000</p>
+                        <p><strong>MOS Word:</strong> 985/1000</p>
+                    </div>
+                    <div class="edu-card">
+                        <h4>
+                            <span class="en-text">Research</span>
+                            <span class="vi-text" style="display: none;">Nghiên cứu</span>
+                        </h4>
+                        <p><strong>
+                            <span class="en-text">Topic:</span>
+                            <span class="vi-text" style="display: none;">Đề tài:</span>
+                        </strong></p>
+                        <p style="font-size: 13px;">
+                            <span class="en-text">Acceptance and use of Live streaming on Metaverse in Vietnam: UTAUT2 Analysis</span>
+                            <span class="vi-text" style="display: none;">Chấp nhận và sử dụng Live streaming trên Metaverse tại VN: Phân tích UTAUT2</span>
+                        </p>
+                        <p style="margin-top: 8px; font-size: 13px;">
+                            <span class="en-text">Published on Enpress & National Conference ESR2024</span>
+                            <span class="vi-text" style="display: none;">Xuất bản trên Enpress & Hội nghị ESR2024</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">
+            <span class="en-text">Featured Projects</span>
+            <span class="vi-text" style="display: none;">Dự Án Nổi Bật</span>
+        </h2>
+        <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- Popup for Project Details -->
+    <div class="popup" id="projectPopup">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup()">&times;</button>
+            <div id="popupBody"></div>
+        </div>
+    </div>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">
+            <span class="en-text">Achievements & Awards</span>
+            <span class="vi-text" style="display: none;">Thành Tựu & Giải Thưởng</span>
+        </h2>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 25px;">Portfolio</h2>
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">
+                <span class="en-text">All</span>
+                <span class="vi-text" style="display: none;">Tất cả</span>
+            </button>
+            <button class="filter-btn" data-filter="graphic">Graphic Design</button>
+            <button class="filter-btn" data-filter="content">Content</button>
+            <button class="filter-btn" data-filter="video">Video Edit</button>
+            <button class="filter-btn" data-filter="hand-drawing">Hand Drawing</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 35px;">
+            <span class="en-text">Skills & Why Work Together</span>
+            <span class="vi-text" style="display: none;">Kỹ Năng & Lý Do Hợp Tác</span>
+        </h2>
+        <div class="skills-container">
+            <div class="reasons-section">
+                <h3 style="color: var(--wine-red); text-align: center; margin-bottom: 25px; font-size: 28px;">
+                    <span class="en-text">Why work with me?</span>
+                    <span class="vi-text" style="display: none;">Tại sao nên hợp tác với tôi?</span>
+                </h3>
+                <div class="reasons-grid">
+    <div class="reason-card">
+        <div class="reason-icon">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="none" stroke="#8B4049" stroke-width="2" opacity="0.3"/>
+                <circle cx="40" cy="40" r="30" fill="#8B4049" opacity="0.1"/>
+                <g class="icon-animate-rotate">
+                    <circle cx="40" cy="20" r="4" fill="#8B4049"/>
+                    <circle cx="55" cy="28" r="4" fill="#B8838E"/>
+                    <circle cx="60" cy="45" r="4" fill="#8B4049"/>
+                    <circle cx="55" cy="52" r="4" fill="#B8838E"/>
+                    <circle cx="40" cy="60" r="4" fill="#8B4049"/>
+                    <circle cx="25" cy="52" r="4" fill="#B8838E"/>
+                    <circle cx="20" cy="45" r="4" fill="#8B4049"/>
+                    <circle cx="25" cy="28" r="4" fill="#B8838E"/>
+                </g>
+                <circle cx="40" cy="40" r="6" fill="#8B4049"/>
+            </svg>
+        </div>
+        <h4>
+            <span class="en-text">Leadership Skills</span>
+            <span class="vi-text" style="display: none;">Kỹ năng Lãnh đạo</span>
+        </h4>
+        <p class="en-text">Experience managing teams and leading over 30 successful projects</p>
+        <p class="vi-text" style="display: none;">Kinh nghiệm quản lý đội nhóm và dẫn dắt hơn 30 dự án thành công</p>
+    </div>
+
+    <div class="reason-card">
+        <div class="reason-icon">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="none" stroke="#8B4049" stroke-width="2" opacity="0.3"/>
+                <circle cx="40" cy="40" r="30" fill="#B8838E" opacity="0.1"/>
+                <g class="icon-animate-pulse">
+                    <path d="M25,45 Q30,35 35,45 T45,45 Q50,35 55,45" stroke="#8B4049" stroke-width="3" fill="none"/>
+                    <circle cx="35" cy="45" r="3" fill="#B8838E"/>
+                    <circle cx="45" cy="45" r="3" fill="#8B4049"/>
+                </g>
+                <rect x="20" y="30" width="40" height="3" rx="1.5" fill="#8B4049" opacity="0.4"/>
+                <rect x="25" y="50" width="30" height="3" rx="1.5" fill="#B8838E" opacity="0.4"/>
+            </svg>
+        </div>
+        <h4>
+            <span class="en-text">Excellent Communication</span>
+            <span class="vi-text" style="display: none;">Giao tiếp Xuất sắc</span>
+        </h4>
+        <p class="en-text">Fluent in English (TOEIC 785) and professional presentation skills</p>
+        <p class="vi-text" style="display: none;">Thành thạo tiếng Anh (TOEIC 785) và kỹ năng trình bày chuyên nghiệp</p>
+    </div>
+
+    <div class="reason-card">
+        <div class="reason-icon">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="none" stroke="#8B4049" stroke-width="2" opacity="0.3"/>
+                <circle cx="40" cy="40" r="30" fill="#8B4049" opacity="0.05"/>
+                <g class="icon-animate-bounce">
+                    <path d="M30,45 Q30,30 40,25 Q50,30 50,45" fill="#B8838E" opacity="0.6"/>
+                    <circle cx="32" cy="35" r="2" fill="#fff"/>
+                    <circle cx="48" cy="35" r="2" fill="#fff"/>
+                    <path d="M35,42 Q40,47 45,42" stroke="#8B4049" stroke-width="2" fill="none"/>
+                </g>
+                <path d="M25,55 L30,50 L35,55 L40,50 L45,55 L50,50 L55,55" stroke="#8B4049" stroke-width="2" fill="none" opacity="0.4"/>
+            </svg>
+        </div>
+        <h4>
+            <span class="en-text">Creative Versatility</span>
+            <span class="vi-text" style="display: none;">Sáng tạo Đa dạng</span>
+        </h4>
+        <p class="en-text">500+ graphic designs and diverse event organization experience</p>
+        <p class="vi-text" style="display: none;">500+ thiết kế đồ họa và kinh nghiệm tổ chức sự kiện đa dạng</p>
+    </div>
+
+    <div class="reason-card">
+        <div class="reason-icon">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="none" stroke="#8B4049" stroke-width="2" opacity="0.3"/>
+                <circle cx="40" cy="40" r="30" fill="#B8838E" opacity="0.1"/>
+                <g class="icon-animate-rotate-reverse">
+                    <circle cx="40" cy="40" r="20" fill="none" stroke="#8B4049" stroke-width="2"/>
+                    <line x1="40" y1="40" x2="40" y2="25" stroke="#8B4049" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="40" y1="40" x2="52" y2="40" stroke="#B8838E" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <circle cx="40" cy="40" r="3" fill="#8B4049"/>
+            </svg>
+        </div>
+        <h4>
+            <span class="en-text">Efficient Work</span>
+            <span class="vi-text" style="display: none;">Làm việc Hiệu quả</span>
+        </h4>
+        <p class="en-text">Ability to work independently and under high pressure</p>
+        <p class="vi-text" style="display: none;">Khả năng làm việc độc lập và dưới áp lực cao</p>
+    </div>
+
+    <div class="reason-card">
+        <div class="reason-icon">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="none" stroke="#8B4049" stroke-width="2" opacity="0.3"/>
+                <circle cx="40" cy="40" r="30" fill="#8B4049" opacity="0.05"/>
+                <g class="icon-animate-float">
+                    <rect x="25" y="25" width="30" height="35" rx="3" fill="none" stroke="#8B4049" stroke-width="2"/>
+                    <line x1="30" y1="35" x2="50" y2="35" stroke="#B8838E" stroke-width="2"/>
+                    <line x1="30" y1="42" x2="50" y2="42" stroke="#B8838E" stroke-width="2" opacity="0.7"/>
+                    <line x1="30" y1="49" x2="45" y2="49" stroke="#B8838E" stroke-width="2" opacity="0.5"/>
+                    <circle cx="63" cy="20" r="8" fill="#8B4049"/>
+                    <path d="M63,16 L63,20 L66,20" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+        <h4>
+            <span class="en-text">Proven Track Record</span>
+            <span class="vi-text" style="display: none;">Thành tích Ấn tượng</span>
+        </h4>
+        <p class="en-text">Multiple awards and recognitions including Student of 5 Merits for 3 consecutive years</p>
+        <p class="vi-text" style="display: none;">Nhiều giải thưởng và công nhận bao gồm Sinh viên 5 tốt 3 năm liên tiếp</p>
+    </div>
+
+    <div class="reason-card">
+        <div class="reason-icon">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="none" stroke="#8B4049" stroke-width="2" opacity="0.3"/>
+                <circle cx="40" cy="40" r="30" fill="#B8838E" opacity="0.1"/>
+                <g class="icon-animate-pulse">
+                    <path d="M30,50 L30,35 Q30,28 37,28 Q40,28 40,32 Q40,28 43,28 Q50,28 50,35 L50,50" 
+                          fill="none" stroke="#8B4049" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="40" cy="22" r="4" fill="#B8838E"/>
+                    <path d="M32,45 Q40,38 48,45" fill="none" stroke="#8B4049" stroke-width="2" opacity="0.5"/>
+                </g>
+            </svg>
+        </div>
+        <h4>
+            <span class="en-text">Passionate & Committed</span>
+            <span class="vi-text" style="display: none;">Đam mê & Tận tâm</span>
+        </h4>
+        <p class="en-text">Deep passion for volunteering and community service with 30+ charity projects organized</p>
+        <p class="vi-text" style="display: none;">Đam mê sâu sắc với hoạt động tình nguyện và 30+ dự án từ thiện đã tổ chức</p>
+    </div>
+</div>
+</div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <i class="fab fa-adobe"></i>
+                        <h4>Adobe Suite</h4>
+                    </div>
+                    <p>Photoshop, Illustrator, Premiere Pro, After Effects, Lightroom</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>MS Office</h4>
+                    </div>
+                    <p>Excel (1000/1000), Word (985/1000), PowerPoint</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 98%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <i class="fas fa-pencil-ruler"></i>
+                        <h4>Design Tools</h4>
+                    </div>
+                    <p>Canva, CapCut, CoSchedule, AI: ChatGPT, Midjourney, Gemini, Grok, Claude</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <i class="fas fa-bullhorn"></i>
+                        <h4>
+                            <span class="en-text">Communications</span>
+                            <span class="vi-text" style="display: none;">Truyền thông</span>
+                        </h4>
+                    </div>
+                    <p class="en-text">Fanpage Management, Content Marketing, Event Planning</p>
+                    <p class="vi-text" style="display: none;">Quản lý Fanpage, Content Marketing, Event Planning</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 92%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <i class="fas fa-users"></i>
+                        <h4>
+                            <span class="en-text">Teamwork</span>
+                            <span class="vi-text" style="display: none;">Làm việc nhóm</span>
+                        </h4>
+                    </div>
+                    <p class="en-text">Collaboration, Project Management, Problem Solving</p>
+                    <p class="vi-text" style="display: none;">Hợp tác, Quản lý dự án, Giải quyết vấn đề</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <i class="fas fa-code"></i>
+                        <h4>
+                            <span class="en-text">Code Website</span>
+                            <span class="vi-text" style="display: none;">Viết code</span>
+                        </h4>
+                    </div>
+                    <p>
+                        <span class="en-text">Coding HTML, CSS, JavaScript (Visual Studio Code, Cursor)</span>
+                        <span class="vi-text" style="display: none;"> HTML, CSS, JavaScript (Visual Studio Code, Cursor)</span>
+                    </p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorite Colors Section -->
+    <section id="favorite-colors">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">
+            <span class="en-text">Colors I Love</span>
+            <span class="vi-text" style="display: none;">Màu Áo Tôi Yêu</span>
+        </h2>
+        <div class="colors-container">
+            <p style="text-align: center; font-size: 16px; color: var(--gray); margin-bottom: 35px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                <span class="en-text">Each color represents a part of my personality and passion.</span>
+                <span class="vi-text" style="display: none;">Mỗi màu sắc đại diện cho một phần trong cá tính và sở thích của tôi.</span>
+            </p>
+            
+            <div class="colors-grid">
+
+    <!-- Blush Pink -->
+    <div class="color-card" style="--color: #209649;" data-color="blush">
+        <div class="color-preview"></div>
+        <div class="color-gallery-container">
+            <img src="clb4.jpg" alt="Blush Pink 1" class="active">
+            <img src="about/lam1.jpg" alt="Blush Pink 2">
+            <img src="lua.jpg" alt="Blush Pink 3">
+            <button class="color-nav prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="color-nav next"><i class="fas fa-chevron-right"></i></button>
+            <div class="color-image-counter">
+                <span class="current">1</span> / <span class="total">3</span>
+            </div>
+        </div>
+        <div class="color-info">
+            <h4>
+                <span class="en-text">💚</span>
+                <span class="vi-text" style="display: none;">💚</span>
+            </h4>
+        </div>
+    </div>
+
+    <!-- Deep Wine -->
+    <div class="color-card" style="--color: #972b3d;" data-color="deep-wine">
+        <div class="color-preview"></div>
+        <div class="color-gallery-container">
+            <img src="đảng3.jpg" alt="Deep Wine 1" class="active">
+            <img src="đảng4.jpg" alt="Deep Wine 2">
+            <img src="about/đảng6.jpg" alt="Deep Wine 2">
+            <button class="color-nav prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="color-nav next"><i class="fas fa-chevron-right"></i></button>
+            <div class="color-image-counter">
+                <span class="current">1</span> / <span class="total">2</span>
+            </div>
+        </div>
+        <div class="color-info">
+            <h4>
+                <span class="en-text">❤️</span>
+                <span class="vi-text" style="display: none;">❤️</span>
+            </h4>
+        </div>
+    </div>
+
+    <!-- Cream White -->
+    <div class="color-card" style="--color: #2386e3;" data-color="cream">
+        <div class="color-preview"></div>
+        <div class="color-gallery-container">
+            <img src="about/xanh1.jpg" alt="Cream White 1" class="active">
+            <img src="about/đảng8.jpg" alt="Cream White 2">
+            <img src="about/xanh.jpg" alt="Cream White 3">
+            <button class="color-nav prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="color-nav next"><i class="fas fa-chevron-right"></i></button>
+            <div class="color-image-counter">
+                <span class="current">1</span> / <span class="total">3</span>
+            </div>
+        </div>
+        <div class="color-info">
+            <h4>
+                <span class="en-text">🩵</span>
+                <span class="vi-text" style="display: none;">🩵</span>
+            </h4>
+        </div>
+    </div>
+
+    <!-- Sky Blue -->
+    <div class="color-card" style="--color: #55585a;" data-color="sky-blue">
+        <div class="color-preview"></div>
+        <div class="color-gallery-container">
+            <img src="about/vẽ.jpg" alt="Sky Blue 1" class="active">
+            <img src="about/vẽ1.jpg" alt="Sky Blue 2">
+            <button class="color-nav prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="color-nav next"><i class="fas fa-chevron-right"></i></button>
+            <div class="color-image-counter">
+                <span class="current">1</span> / <span class="total">2</span>
+            </div>
+        </div>
+        <div class="color-info">
+            <h4>
+                <span class="en-text">🩶</span>
+                <span class="vi-text" style="display: none;">🩶</span>
+            </h4>
+        </div>
+    </div>
+
+</div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">
+            <span class="en-text">Contact Me</span>
+            <span class="vi-text" style="display: none;">Liên Hệ Với Tôi</span>
+        </h2>
+        <div class="contact-container">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <a href="mailto:vuthithuhong9108@gmail.com">vuthithuhong9108@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>
+                        <span class="en-text">Phone</span>
+                        <span class="vi-text" style="display: none;">Điện thoại</span>
+                    </h4>
+                    <a href="tel:0582464214">0582 464 214</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-comment-dots"></i>
+                    <h4>Zalo</h4>
+                    <a href="https://zalo.me/0343813899" target="_blank">0343 813 899</a>
+                </div>
+                <div class="contact-card">
+    <i class="fas fa-file-download"></i>
+    <h4>Download CV</h4>
+    <a href="https://drive.google.com/drive/folders/1xO_Xpgi-V5qxAJancADGmzQ7uRsnGEQU?usp=sharing" download target="_blank">Download CV</a>
+</div>
+
+                <div class="contact-card">
+                    <i class="fab fa-behance"></i>
+                    <h4>Behance</h4>
+                    <a href="https://www.behance.net/hngv283" target="_blank">hngv283</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>
+                        <span class="en-text">Address</span>
+                        <span class="vi-text" style="display: none;">Địa chỉ</span>
+                    </h4>
+                    <p>
+                        <span class="en-text">Dao Duy Tu Apartment, District 10, HCMC</span>
+                        <span class="vi-text" style="display: none;">Căn hộ Đào Duy Từ, Quận 10, TP.HCM</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-quote">
+            <span class="en-text">"Every great journey begins with a single step"</span>
+            <span class="vi-text" style="display: none;">"Hành trình đại dương bắt đầu từ miếng ván gỗ đầu tiên"</span>
+        </div>
+        <div class="social-icons">
+            <a href="mailto:vuthithuhong9108@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="https://zalo.me/0343813899" target="_blank"><i class="fas fa-comment-dots"></i></a>
+            <a href="https://www.behance.net/hngv283" target="_blank"><i class="fab fa-behance"></i></a>
+            <a href="https://drive.google.com/drive/folders/1xO_Xpgi-V5qxAJancADGmzQ7uRsnGEQU?usp=sharing" download target="_blank"><i class="fas fa-file"></i></a>
+
+            <a href="https://www.facebook.com/vuthithuhong132" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p style="margin-top: 25px; opacity: 0.8; font-size: 14px;">&copy; 2024 Vũ Thị Thu Hồng. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Language Toggle
+        const langBtns = document.querySelectorAll('.lang-btn');
+        const body = document.body;
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const lang = btn.dataset.lang;
+                if (lang === 'vi') {
+                    body.classList.add('vi');
+                    document.querySelectorAll('.en-text').forEach(el => el.style.display = 'none');
+                    document.querySelectorAll('.vi-text').forEach(el => el.style.display = 'inline');
+                } else {
+                    body.classList.remove('vi');
+                    document.querySelectorAll('.en-text').forEach(el => el.style.display = 'inline');
+                    document.querySelectorAll('.vi-text').forEach(el => el.style.display = 'none');
+                }
+            });
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('custom-cursor');
+        let rotation = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 15 + 'px';
+            cursor.style.top = e.clientY - 15 + 'px';
+            rotation += 3;
+            cursor.querySelector('i').style.transform = `rotate(${rotation}deg)`;
+        });
+
+        // Falling Petals - Background only
+        function createPetal(x, y) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = x + 'px';
+            petal.style.top = y + 'px';
+            petal.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            document.body.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 7000);
+        }
+
+        // Auto-generate falling petals in background
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            createPetal(x, -20);
+        }, 500);
+
+        // Hover Text
+        const hoverText = document.getElementById('hoverText');
+        let mouseTimer;
+
+        document.addEventListener('mousemove', (e) => {
+            clearTimeout(mouseTimer);
+            hoverText.style.opacity = '0';
+            
+            mouseTimer = setTimeout(() => {
+                const target = e.target;
+                if (!target.closest('.nav-item, .cta-btn, .filter-btn, .contact-card, a, button, .project-card, .achievement-card, .portfolio-item')) {
+                    hoverText.style.left = e.clientX + 15 + 'px';
+                    hoverText.style.top = e.clientY - 25 + 'px';
+                    hoverText.style.opacity = '0.7';
+                }
+            }, 1200);
+        });
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight));
+            document.getElementById('topProgress').style.transform = `scaleX(${scrollPercent})`;
+            document.getElementById('steeringWheel').style.left = `calc(${scrollPercent * 100}% - 12px)`;
+            
+            // Update navigation
+            const sections = document.querySelectorAll('section');
+            sections.forEach((section) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 150 && rect.bottom >= 150) {
+                    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                    document.querySelectorAll('.progress-dot').forEach(dot => dot.classList.remove('active'));
+                    
+                    const navItem = document.querySelector(`.nav-item[data-section="${section.id}"]`);
+                    const progressDot = document.querySelector(`.progress-dot[data-section="${section.id}"]`);
+                    
+                    if (navItem) navItem.classList.add('active');
+                    if (progressDot) progressDot.classList.add('active');
+                }
+            });
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const section = item.dataset.section;
+                document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Scroll to top
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Projects Data
+        const projectsData = [
+            {
+                title: { en: 'Skills Development Workshop', vi: 'Workshop Phát triển kỹ năng' },
+                desc: { en: 'Organized workshop for 200+ students with professional speakers and interactive sessions', vi: 'Tổ chức workshop cho 200+ sinh viên với diễn giả chuyên nghiệp và các buổi tương tác' },
+                image: 'ws1.jpg',
+                tools: ['Photoshop', 'Canva', 'Event Planning']
+            },
+            {
+                title: { en: 'Charity Music Night', vi: 'Đêm nhạc gây quỹ từ thiện' },
+                desc: { en: 'Successfully raised 50 million VND for underprivileged children through music performances', vi: 'Gây quỹ thành công 50 triệu đồng cho trẻ em có hoàn cảnh khó khăn thông qua các tiết mục âm nhạc' },
+                image: 'đn.jpg',
+                tools: ['Event Management', 'Sponsorship', 'Marketing']
+            },
+            {
+                title: { en: 'Province Gift-Giving Program', vi: 'Chương trình tặng quà tỉnh' },
+                desc: { en: 'Donated 500+ gifts to children in remote areas, bringing joy and hope to communities', vi: 'Trao tặng 500+ phần quà cho trẻ em vùng xa, mang niềm vui và hy vọng đến cộng đồng' },
+                image: 'xyt.jpg',
+                tools: ['Logistics', 'Team Management', 'Communication']
+            },
+            {
+                title: { en: 'Talk Show with KOLs', vi: 'Talk Show với KOLs' },
+                desc: { en: 'Connected students with famous KOLs including Miss Universe Vietnam 2022', vi: 'Kết nối sinh viên với các KOLs nổi tiếng bao gồm Hoa hậu Hoàn vũ Việt Nam 2022' },
+                image: 'ts1.jpg',
+                tools: ['PR', 'Content Creation', 'Social Media']
+            },
+            {
+                title: { en: 'Blood Donation Campaign', vi: 'Chiến dịch Hiến máu' },
+                desc: { en: 'Attracted 300+ blood donors, contributing to saving lives in the community', vi: 'Thu hút 300+ người tham gia hiến máu, góp phần cứu sống nhiều người trong cộng đồng' },
+                image: 'hiến máu.jpg',
+                tools: ['Community Outreach', 'Health Sector', 'Awareness']
+            },
+            {
+                title: { en: 'Fundraising Startup Events', vi: 'Các sự kiện Startup gây quỹ' },
+                desc: { en: 'Organized multiple startup events to raise funds for various volunteer programs', vi: 'Tổ chức nhiều sự kiện startup để gây quỹ cho các chương trình tình nguyện khác nhau' },
+                image: 'ex/as3.jpg',
+                tools: ['Business Planning', 'Networking', 'Finance']
+            },
+            {
+                title: { en: 'Hair Donation Day', vi: 'Ngày hội Hiến tóc' },
+                desc: { en: 'Organized a Hair Donation Day for cancer patients in collaboration with the Vietnam Breast Cancer Network', vi: 'Tổ chức Ngày hội Hiến tóc gửi bệnh nhân Ung thư được đồng hàng cùng Mạng lưới Ung thu vú Việt Nam' },
+                image: 'toc.jpg',
+                tools: ['Business Planning', 'Networking', 'Finance']
+            },
+            {
+    title: { 
+        en: 'Summer Free Teaching Program', 
+        vi: 'Dự án Dạy học Miễn phí Mùa hè' 
+    },
+    desc: { 
+        en: 'Developed lesson plans and provided free summer classes for students', 
+        vi: 'Tạo giáo án và tổ chức dạy học miễn phí trong kỳ hè cho các em học sinh' 
+    },
+    image: 'ex/as8.jpg',
+    tools: ['Lesson Planning', 'Teaching', 'Community Service']
+}
+
+        ];
+
+        // Render Projects
+        const projectsGrid = document.getElementById('projectsGrid');
+        projectsData.forEach((project) => {
+            const lang = body.classList.contains('vi') ? 'vi' : 'en';
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            
+            card.innerHTML = `
+                <img src="${project.image}" alt="${project.title[lang]}">
+                <div class="project-info">
+                    <h3><span class="en-text">${project.title.en}</span><span class="vi-text" style="display: none;">${project.title.vi}</span></h3>
+                    <p><span class="en-text">${project.desc.en}</span><span class="vi-text" style="display: none;">${project.desc.vi}</span></p>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => showProjectPopup(project));
+            projectsGrid.appendChild(card);
+        });
+
+        // Show Project Popup
+        function showProjectPopup(project) {
+            const popup = document.getElementById('projectPopup');
+            const lang = body.classList.contains('vi') ? 'vi' : 'en';
+            
+            document.getElementById('popupBody').innerHTML = `
+                <h2 style="color: var(--wine-red); margin-bottom: 15px;">${project.title[lang]}</h2>
+                <p style="font-size: 15px; margin-bottom: 15px; color: var(--gray);">${project.desc[lang]}</p>
+                <div class="popup-images">
+                    <img src="${project.image}" alt="${project.title[lang]}">
+                </div>
+                <div style="margin-top: 25px;">
+                    <h4 style="color: var(--wine-red); margin-bottom: 12px;">${lang === 'vi' ? 'Công cụ sử dụng:' : 'Tools Used:'}</h4>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        ${project.tools.map(tool => `<span style="background: var(--blush); padding: 6px 12px; border-radius: 15px; font-weight: 500; font-size: 13px;">${tool}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            popup.classList.add('active');
+        }
+
+        function closePopup() {
+            document.getElementById('projectPopup').classList.remove('active');
+        }
+
+        // Achievements Data with multiple images
+        const achievementsData = [
+    {
+        title: { 
+            en: 'Student of 5 Merits', 
+            vi: 'Sinh viên 5 tốt' 
+        },
+        desc: { 
+            en: '3 consecutive years (2021-2024) at HUFLIT University', 
+            vi: '3 năm liên tiếp (2021-2024) tại ĐH HUFLIT' 
+        },
+        images: [
+            'giải/g2.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: 'Outstanding Union Officer', 
+            vi: 'Cán bộ Đoàn - Hội xuất sắc' 
+        },
+        desc: { 
+            en: '3 consecutive years (2021-2024) at HUFLIT', 
+            vi: '3 năm liên tiếp (2021-2024) tại HUFLIT' 
+        },
+        images: [
+            'giải/1.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: 'Advanced Youth Following Uncle Ho', 
+            vi: 'Thanh niên tiên tiến làm theo gương Bác' 
+        },
+        desc: { 
+            en: '3 consecutive years (2021-2024)', 
+            vi: '3 năm liên tiếp (2021-2024)' 
+        },
+        images: [
+            'giải/tntt.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: 'Volunteer Certificate', 
+            vi: 'Chứng nhận Tình nguyện' 
+        },
+        desc: { 
+            en: 'Two consecutive years (2021-2023) from National Volunteer Center', 
+            vi: '2 năm liên tiếp (2021-2023) từ Trung tâm Tình nguyện Quốc gia' 
+        },
+        images: [
+            'giải/clb.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: '1st Prize Marathon', 
+            vi: 'Giải Nhất chạy Marathon' 
+        },
+        desc: { 
+            en: "Women's 5km HUFLIT 2024", 
+            vi: 'Nữ 5km HUFLIT 2024' 
+        },
+        images: [
+            'giải/g1.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: '1st Prize Drawing Contest', 
+            vi: 'Giải Nhất Hội họa' 
+        },
+        desc: { 
+            en: '"Hồ Chí Minh - Sáng mãi tên người" HUFLIT 2024', 
+            vi: '"Hồ Chí Minh - Sáng mãi tên người" HUFLIT 2024' 
+        },
+        images: [
+            'giải/hh.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: '4th Prize Culture Contest', 
+            vi: 'Giải Tư Văn hóa' 
+        },
+        desc: { 
+            en: '"Citizen with HCMC Culture" by HCMC Party Committee 2024', 
+            vi: '"Công dân với văn hóa TPHCM" của Thành ủy TP.HCM 2024' 
+        },
+        images: [
+            'giải/g.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: 'Excellent Party Member', 
+            vi: 'Khen thưởng hoàn thành xuất sắc nhiệm vụ' 
+        },
+        desc: { 
+            en: 'Commendation for Outstanding Performance as a Party Member in 2024', 
+            vi: 'Khen thưởng Đảng viên hoàn thành xuất sắc nhiệm vụ năm 2024' 
+        },
+        images: [
+            'đảng.jpg'
+        ]
+    },
+    {
+        title: { 
+            en: 'Etc', 
+            vi: 'Các giải thưởng khác' 
+        },
+        desc: { 
+            en: 'Etc', 
+            vi: 'Các giải thưởng khác' 
+        },
+        images: [
+            'giải/3.jpg'
+        ]
+    }
+];
+
+
+        // Render Achievements with image navigation
+        const achievementsGrid = document.getElementById('achievementsGrid');
+        achievementsData.forEach((achievement, index) => {
+            const lang = body.classList.contains('vi') ? 'vi' : 'en';
+            const card = document.createElement('div');
+            card.className = 'achievement-card';
+            if (achievement.images.length > 1) {
+                card.classList.add('has-multiple');
+            }
+            
+            const imagesHtml = achievement.images.map((img, i) => 
+                `<img src="${img}" alt="${achievement.title[lang]}" class="${i === 0 ? 'active' : ''}" data-index="${i}">`
+            ).join('');
+            
+            card.innerHTML = `
+                <div class="achievement-image-container">
+                    ${imagesHtml}
+                    <button class="achievement-nav prev" onclick="changeAchievementImage(${index}, -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="achievement-nav next" onclick="changeAchievementImage(${index}, 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="achievement-info">
+                    <h3><span class="en-text">${achievement.title.en}</span><span class="vi-text" style="display: none;">${achievement.title.vi}</span></h3>
+                    <p><span class="en-text">${achievement.desc.en}</span><span class="vi-text" style="display: none;">${achievement.desc.vi}</span></p>
+                </div>
+            `;
+            
+            achievementsGrid.appendChild(card);
+        });
+
+        // Change achievement image function
+        window.changeAchievementImage = function(cardIndex, direction) {
+            const card = achievementsGrid.children[cardIndex];
+            const container = card.querySelector('.achievement-image-container');
+            const images = container.querySelectorAll('img');
+            const currentIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+            
+            images[currentIndex].classList.remove('active');
+            
+            let newIndex = currentIndex + direction;
+            if (newIndex < 0) newIndex = images.length - 1;
+            if (newIndex >= images.length) newIndex = 0;
+            
+            images[newIndex].classList.add('active');
+        };
+
+        // Portfolio Data
+        const portfolioData = [
+            { category: 'graphic', img: 'ảnh/13.png' },
+            { category: 'content', img: 'ảnh/3.png' },
+            { category: 'video', img: 'ảnh/2.png' },
+            { category: 'graphic', img: 'ảnh/0.png' },
+            { category: 'content', img: 'ảnh/5.png' },
+            { category: 'graphic', img: 'ảnh/15.png' },
+            { category: 'video', img: 'ảnh/6.png' },
+            { category: 'graphic', img: 'ảnh/7.png' },
+            { category: 'graphic', img: 'ảnh/8.png' },
+            { category: 'graphic', img: 'ảnh/16.png' },
+            { category: 'graphic', img: 'ảnh/9.png' },
+            { category: 'video', img: 'ảnh/1.png' },
+            { category: 'graphic', img: 'ảnh/12.png' },
+            { category: 'hand-drawing', img: 'v1.png' },
+            { category: 'hand-drawing', img: 'v2.png' },
+            { category: 'hand-drawing', img: 'v3.png' }
+        ];
+
+        // Render Portfolio
+        const portfolioGrid = document.getElementById('portfolioGrid');
+        function renderPortfolio(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const filtered = filter === 'all' ? portfolioData : portfolioData.filter(item => item.category === filter);
+            
+            filtered.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'portfolio-item';
+                div.innerHTML = `<img src="${item.img}" alt="Portfolio">`;
+                portfolioGrid.appendChild(div);
+            });
+        }
+
+        renderPortfolio();
+
+        // Portfolio Filters
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // Animate skill bars on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skills-grid').forEach(grid => {
+            observer.observe(grid);
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImage = document.querySelector('.hero-image');
+            if (heroImage && scrolled < window.innerHeight) {
+                heroImage.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.edu-card, .achievement-card, .skill-card, .contact-card, .timeline-content, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease';
+            fadeObserver.observe(el);
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.8s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Add wave animation enhancement
+        const waves = document.querySelectorAll('.wave');
+        waves.forEach((wave, index) => {
+            wave.style.animationDelay = `${index * -5}s`;
+        });
+
+        // Dynamic year in footer
+        const currentYear = new Date().getFullYear();
+        const footerYear = document.querySelector('footer p');
+        if (footerYear) {
+            footerYear.textContent = footerYear.textContent.replace('2024', currentYear);
+        }
+
+        // Accessibility improvements
+        document.querySelectorAll('button, a, .nav-item, .project-card').forEach(el => {
+            if (!el.hasAttribute('tabindex')) {
+                el.setAttribute('tabindex', '0');
+            }
+            
+            el.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    el.click();
+                }
+            });
+        });
+
+        // Update language-dependent content
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setTimeout(() => {
+                    // Update visible text elements
+                    document.querySelectorAll('.en-text').forEach(el => {
+                        el.style.display = body.classList.contains('vi') ? 'none' : 'inline';
+                    });
+                    document.querySelectorAll('.vi-text').forEach(el => {
+                        el.style.display = body.classList.contains('vi') ? 'inline' : 'none';
+                    });
+                }, 50);
+            });
+        });
+// ===== GALLERY NAVIGATION FOR EXPERIENCE CARDS =====
+document.querySelectorAll('.gallery-stack-container').forEach(container => {
+    const images = container.querySelectorAll('.gallery-img');
+    const prevBtn = container.querySelector('.gallery-prev');
+    const nextBtn = container.querySelector('.gallery-next');
+    const currentSpan = container.querySelector('.gallery-counter .current');
+    const totalSpan = container.querySelector('.gallery-counter .total');
+    
+    if (images.length <= 1) return; // Không cần navigation nếu chỉ có 1 ảnh
+    
+    let currentIndex = 0;
+    totalSpan.textContent = images.length;
+    
+    function updateGallery() {
+        images.forEach((img, index) => {
+            img.classList.toggle('active', index === currentIndex);
+        });
+        currentSpan.textContent = currentIndex + 1;
+    }
+    
+    prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // Ngăn không trigger các sự kiện khác
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        updateGallery();
+    });
+    
+    nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % images.length;
+        updateGallery();
+    });
+});
+// ===== COLOR CARDS GALLERY NAVIGATION =====
+document.querySelectorAll('.color-card').forEach(card => {
+    const galleryContainer = card.querySelector('.color-gallery-container');
+    if (!galleryContainer) return;
+    
+    const images = galleryContainer.querySelectorAll('img');
+    const prevBtn = galleryContainer.querySelector('.color-nav.prev');
+    const nextBtn = galleryContainer.querySelector('.color-nav.next');
+    const currentSpan = galleryContainer.querySelector('.color-image-counter .current');
+    const totalSpan = galleryContainer.querySelector('.color-image-counter .total');
+    
+    if (images.length <= 1) {
+        // Ẩn nút và counter nếu chỉ có 1 ảnh
+        if (prevBtn) prevBtn.style.display = 'none';
+        if (nextBtn) nextBtn.style.display = 'none';
+        if (galleryContainer.querySelector('.color-image-counter')) {
+            galleryContainer.querySelector('.color-image-counter').style.display = 'none';
+        }
+        return;
+    }
+    
+    let currentIndex = 0;
+    totalSpan.textContent = images.length;
+    
+    function updateColorGallery() {
+        images.forEach((img, index) => {
+            img.classList.toggle('active', index === currentIndex);
+        });
+        currentSpan.textContent = currentIndex + 1;
+    }
+    
+    prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        updateColorGallery();
+    });
+    
+    nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % images.length;
+        updateColorGallery();
+    });
+    
+    // Click vào ảnh để chuyển sang ảnh tiếp theo
+    galleryContainer.addEventListener('click', (e) => {
+        if (!e.target.closest('.color-nav')) {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateColorGallery();
+        }
+    });
+});
+        // ===== CONSOLE WELCOME MESSAGE =====
+
+        console.log('%c🚢 Welcome to Thu Hong\'s Portfolio! 🌊', 'color: #8B4049; font-size: 18px; font-weight: bold;');
+        console.log('%cLet\'s sail together on this great voyage! ⛵', 'color: #B8838E; font-size: 13px;');
+
+// ===== DOOR OPENING EFFECT WITH AUTO-SLIDE =====
+const doorFrame = document.getElementById('doorFrame');
+let doorSlideInterval;
+let currentDoorSlide = 0;
+
+if (doorFrame) {
+    const doorSlides = doorFrame.querySelectorAll('.door-slide');
+    const slideCounter = doorFrame.querySelector('.slide-indicator');
+    const totalSlides = doorSlides.length;
+    
+    // Hàm chuyển slide
+    function changeDoorSlide() {
+        doorSlides[currentDoorSlide].classList.remove('active');
+        currentDoorSlide = (currentDoorSlide + 1) % totalSlides;
+        doorSlides[currentDoorSlide].classList.add('active');
+        
+        if (slideCounter) {
+            slideCounter.querySelector('.slide-current').textContent = currentDoorSlide + 1;
+        }
+    }
+    
+    // Hàm bắt đầu auto-slide
+    function startDoorAutoSlide() {
+        if (doorSlideInterval) clearInterval(doorSlideInterval);
+        doorSlideInterval = setInterval(changeDoorSlide, 2000); // 2 giây
+    }
+    
+    // Hàm dừng auto-slide
+    function stopDoorAutoSlide() {
+        if (doorSlideInterval) {
+            clearInterval(doorSlideInterval);
+            doorSlideInterval = null;
+        }
+    }
+    
+    // Click để mở/đóng cửa
+    doorFrame.addEventListener('click', function(e) {
+        // Chỉ toggle khi click vào cửa, không phải indicator
+        if (!e.target.closest('.slide-indicator')) {
+            this.classList.toggle('open');
+            
+            if (this.classList.contains('open')) {
+                // Cửa mở -> bắt đầu auto-slide
+                startDoorAutoSlide();
+            } else {
+                // Cửa đóng -> dừng auto-slide và reset về slide đầu
+                stopDoorAutoSlide();
+                doorSlides[currentDoorSlide].classList.remove('active');
+                currentDoorSlide = 0;
+                doorSlides[currentDoorSlide].classList.add('active');
+                if (slideCounter) {
+                    slideCounter.querySelector('.slide-current').textContent = 1;
+                }
+            }
+        }
+    });
+    
+    // Dừng auto-slide khi rời khỏi section About
+    const aboutSection = document.getElementById('about');
+    const aboutObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting && doorFrame.classList.contains('open')) {
+                stopDoorAutoSlide();
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    if (aboutSection) {
+        aboutObserver.observe(aboutSection);
+    }
+}
+
+
+
+    </script>
+</body>
+</html>
